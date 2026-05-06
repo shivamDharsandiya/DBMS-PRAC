@@ -1,0 +1,37 @@
+create table employee(
+emp_id int primary key,
+emp_name varchar(30),
+emp_dept varchar(30),
+emp_salary int,
+city varchar(10));
+
+insert into employee values   (101, 'shivam', 'HR', 40000,'pune'),
+(102, 'pranav gare ', 'IT', 60000,'pune'),
+(103, 'pranav gaikwad', 'IT', 55000,'mumbai'),
+(104, 'ayan', 'HR', 45000,'mumbai'),
+(105, 'sanika', 'SALES', 50000,'nashik');
+
+select * from employee;
+
+select min(emp_salary) as MIN_SAL, emp_dept from employee group by emp_dept;
+
+select max(emp_salary) as max_sal,emp_dept from employee group by emp_dept;
+
+select count(*) as Total_emp from employee;
+
+select count(*) as total_emp_in_dept,emp_dept from employee group by emp_dept;
+
+select sum(emp_salary) as total_sal,emp_dept from employee group by emp_dept;
+
+select avg(emp_salary),emp_dept from employee group by emp_dept;
+
+select emp_dept,count(*) as total_emp from employee group by emp_dept having count(*)>=2;
+
+select emp_dept,avg(emp_salary) from employee group by emp_dept 
+having avg(emp_salary) > (select avg(emp_salary) from employee);
+
+select emp_dept from employee group by emp_dept having avg(emp_salary)>50000;
+
+select emp_dept, min(emp_salary) as m,max(emp_salary) as M 
+from employee group by emp_dept;
+

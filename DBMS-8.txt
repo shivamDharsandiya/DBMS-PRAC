@@ -1,0 +1,65 @@
+create table employee(
+emp_id int primary key,
+emp_name varchar(30),
+emp_dept varchar(30),
+emp_salary int );
+
+insert into employee values   (101, 'shivam', 'HR', 40000),
+(102, 'pranav gare ', 'IT', 60000),
+(103, 'pranav gaikwad', 'IT', 55000),
+(104, 'ayan', 'HR', 45000),
+(105, 'sanika', 'SALES', 50000);
+
+select * from employee;
+
+delimiter $$
+create trigger check_salary before insert on employee for each row
+begin
+if new.emp_salary<0 then
+signal sqlstate '45000'
+set message_text='salary cannot be negtiive';
+end if;
+end $$
+delimiter ;
+
+-- insert into  employee values (106,'try','try',-122);
+-- select * from employee;
+
+create table msg_log(
+msg varchar(300));
+
+delimiter $$
+create trigger insert_msg after insert on employee for each row
+begin
+insert into msg_log(msg)
+values ('new record inserted succesfully');
+end $$
+delimiter ;
+
+insert into employee values (106,'try2','try2',4000);
+select * from employee;
+select * from msg_log;
+
+delimiter $$
+create trigger update_msg after update on employee for each row
+begin
+insert into msg_log(msg) values ('record updated succesfully');
+end $$
+delimiter ;
+
+update employee set emp_salary=400000 where emp_name='try2';
+select * from employee;
+select * from msg_log;
+
+delimiter $$
+create trigger delete_msg before delete on employee for each row
+begin
+if old.emp_salary>60000 then
+signal sqlstate '45000'
+set message_text='cannot delete high salary employees';
+end if;
+end $$
+delimiter ;
+
+delete from employee where emp_name='try2';
+select * from employee;

@@ -1,0 +1,46 @@
+CREATE DATABASE college_db; 
+USE college_db; 
+
+CREATE TABLE student ( 
+student_id INT PRIMARY KEY, 
+name VARCHAR(50) NOT NULL, 
+email VARCHAR(50) UNIQUE, 
+age INT CHECK (age >= 18)
+
+CREATE TABLE course ( 
+course_id INT PRIMARY KEY, 
+course_name VARCHAR(50) NOT NULL 
+); 
+
+CREATE TABLE enrollment ( 
+enroll_id INT PRIMARY KEY, 
+student_id INT, 
+course_id INT, 
+FOREIGN KEY (student_id) REFERENCES student(student_id), 
+FOREIGN KEY (course_id) REFERENCES course(course_id) 
+); 
+
+INSERT INTO student VALUES (1, 'Amit', 'amit@gmail.com', 20); 
+INSERT INTO student VALUES (2, 'Neha', 'neha@gmail.com', 21); 
+
+INSERT INTO course VALUES (101, 'DBMS'); 
+INSERT INTO course VALUES (102, 'Operating Systems'); 
+
+INSERT INTO enrollment VALUES (1, 1, 101); 
+INSERT INTO enrollment VALUES (2, 2, 102);
+
+ALTER TABLE student ADD address VARCHAR(100); 
+
+ALTER TABLE student MODIFY name VARCHAR(100); 
+
+ALTER TABLE student DROP address; 
+
+RENAME TABLE student TO student_details;
+
+TRUNCATE TABLE enrollment; 
+
+DROP TABLE enrollment;
+
+SELECT * FROM student_details; 
+SHOW TABLES; 
+

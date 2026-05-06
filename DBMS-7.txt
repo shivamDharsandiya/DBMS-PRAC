@@ -1,0 +1,64 @@
+CREATE TABLE employee (
+ emp_id INT PRIMARY KEY,
+ emp_name VARCHAR(50),
+ dept VARCHAR(30),
+ salary DECIMAL(10,2)
+);
+
+insert into employee values (101, 'shivam', 'HR', 40000),
+(102, 'pranav gare ', 'IT', 60000),
+(103, 'pranav gaikwad', 'IT', 55000),
+(104, 'ayan', 'HR', 45000),
+(105, 'sanika', 'SALES', 50000);
+
+select * from employee;
+
+delimiter $$
+CREATE procedure show_emp_by_dept(in p_dept varchar(20))
+begin 
+declare v_emp_id int ;
+declare v_emp_name varchar(30);
+declare v_emp_salary decimal(10,2);
+declare total_emp int default 0;
+declare done int default 0;
+declare emp_cursor cursor for select emp_id,emp_name,salary from employee 
+where dept=p_dept;
+declare continue handler for not found set done= 1;
+open emp_cursor;
+read_loop: loop
+fetch emp_cursor into v_emp_id,v_emp_name,v_emp_salary;
+if done=1 then 
+leave read_loop;
+end if;
+select v_emp_id as id,v_emp_name as name, v_emp_salary as emp_salary;
+set total_emp=total_emp+1;
+end loop;
+select concat('total emp in dept : ',p_dept,' are : ',total_emp) as result ;
+end $$ 
+delimiter ;
+
+call show_emp_by_dept('IT');
+
+delimiter &&
+CREATE function count_total_sal(p_dept varchar(30))
+returns decimal(10,2)
+deterministic
+begin
+declare v_emp_salary decimal(10,2);
+declare total_sal decimal(10,2) default 0;
+declare done int default 0;
+declare sal_cursor cursor for select salary from employee where dept=p_dept;
+declare continue handler for not found set done=1;
+open sal_cursor;
+read_loop:loop 
+fetch sal_cursor into v_emp_salary;
+if done=1 then
+leave read_loop;
+end if;
+set total_sal=total_sal+v_emp_salary;
+end loop;
+return total_sal;
+end &&
+delimiter ;
+
+select count_total_sal('IT') as total_salary;

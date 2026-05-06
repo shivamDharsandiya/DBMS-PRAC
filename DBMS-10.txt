@@ -1,0 +1,21 @@
+use studentdb
+db.studentdb.insertMany([
+ { _id: 1, name: "Vaishali", age: 21, course: "Computer Engineering", marks: 85 },
+ { _id: 2, name: "Aman", age: 22, course: "IT", marks: 78 },
+ { _id: 3, name: "Atharva", age: 20, course: "Computer Engineering", marks: 90 },
+ { _id: 4, name: "Kalyani", age: 21, course: "IT", marks: 88 },
+ { _id: 5, name: "Rohit", age: 23, course: "Mechanical", marks: 70 }
+])
+db.studentdb.find()
+db.studentdb.aggregate([{$match:{}}])
+db.studentdb.aggregate([{$match:{age:{$gt:21}}}])
+db.studentdb.aggregate([{$group:{_id:'$age',total_stu:{$sum:1}}}])
+db.studentdb.aggregate([{$group:{_id:'$course',avg_marks:{$avg:'$marks'}}}])
+db.studentdb.aggregate({$sort:{marks:1}})
+db.studentdb.aggregate([{$sort:{marks:-1}},{$limit:1}])
+db.studentdb.aggregate([{$match:{course:'Computer Engineering'}},{$group:{_id:'$course',abg_marks:{$avg:'$marks'}}}])
+db.studentdb.createIndex({name:1})
+db.studentdb.createIndex({course:-1,marks:1})
+db.studentdb.getIndexes()
+db.studentdb.dropIndex({name:1})
+db.studentdb.find({marks:{$gt:80}})

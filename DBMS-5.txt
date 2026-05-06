@@ -1,0 +1,56 @@
+create table student(
+stu_id int primary key,
+stu_name varchar(20));
+
+create table course (
+cu_id int primary key,
+cu_name varchar(20));
+
+create table enrollment (
+enroll_id int primary key,
+stu_id int,
+cu_id int,
+foreign key(stu_id) references student(stu_id),
+foreign key (cu_id) references course(cu_id));
+
+insert into student values (1,'shivam'),(2,'pranav gare'),(3,'sanika');
+insert into course values (101,'comp'),(102,'it'),(103,'aids');
+insert into enrollment values (11,1,101),(22,2,102),(33,3,103);
+
+select * from student;
+select * from course;
+select *from enrollment;
+
+select s.stu_name,c.cu_name from student s 
+inner join enrollment e on s.stu_id=e.stu_id
+inner join course c on e.cu_id=c.cu_id;
+
+select s.stu_id,c.cu_name from student s left join enrollment e on s.stu_id=e.stu_id
+left join course c on e.cu_id=c.cu_id;
+
+select s.stu_name,c.cu_id from student s right join enrollment e on s.stu_id=e.stu_id
+right join course c on e.cu_id=c.cu_id;
+
+select s.stu_name,c.cu_name from student s 
+cross join course c ;
+
+select s.stu_name,c.stu_name from student s join student c on s.stu_id=c.stu_id;
+
+create view stu_view as select stu_name,stu_id from student;
+select * from stu_view;
+
+create view stu_cu_view as select s.stu_name,c.cu_name from student s
+join enrollment e on s.stu_id=e.stu_id join course c on e.cu_id=c.cu_id;
+select * from stu_cu_view;
+
+create view min_stu_id as select s.stu_name from student s
+join enrollment e on s.stu_id=e.stu_id
+where s.stu_id= (
+  select max(stu_id)
+  from student
+);
+select * from min_stu_id;
+
+show tables;
+drop view stu_view;
+show tables;
